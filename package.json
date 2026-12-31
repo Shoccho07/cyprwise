@@ -1,0 +1,47 @@
+{
+  "name": "cyprwise",
+  "version": "2.0.0",
+  "description": "Free tax, residency and relocation tools for Cyprus.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "build": "tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir .ssr && node scripts/prerender.mjs",
+    "preview": "node scripts/serve.mjs",
+    "check": "npm run test && npm run test:income && npm run test:e2e",
+    "deploy": "npm run build && npx wrangler pages deploy dist --project-name cyprwise",
+    "ready": "node scripts/ready.mjs",
+    "keys": "node scripts/keys.mjs",
+    "db:setup": "npx wrangler d1 execute cyprwise --remote --file db/schema.sql",
+    "enquiries": "npx wrangler d1 execute cyprwise --remote --command \"SELECT reference, created_at, adviser, name, email, topic, timing, sent FROM enquiries ORDER BY id DESC LIMIT 50\"",
+    "stats": "npx wrangler d1 execute cyprwise --remote --file db/stats.sql",
+    "purge": "npx wrangler d1 execute cyprwise --remote --file db/purge.sql",
+    "build:sample": "VITE_DEMO=1 npm run build",
+    "test:income": "npm run build:sample && DEMO=1 playwright test; npm run build"
+  },
+  "dependencies": {
+    "lucide-react": "^1.97.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.5"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

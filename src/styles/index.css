@@ -1,0 +1,282 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('../assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+/* Design tokens. Tailwind turns each one into utilities, for example bg-navy or text-muted. */
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  --color-canvas: #f8fafc;
+  --color-surface: #ffffff;
+  --color-navy: #0f4c81;
+  --color-deep: #0b3558;
+  --color-mist: #e8f0f7;
+  --color-emerald: #0d9488;
+  --color-emerald-ink: #0f766e;
+  --color-copper: #d97706;
+  --color-copper-ink: #a34a07;
+  --color-danger: #b42318;
+  --color-ink: #0f172a;
+  --color-muted: #475569;
+  --color-line: #e2e8f0;
+  /* Control outlines need 3:1 contrast, which the decorative line colour does not have. */
+  --color-control: #7c8ba1;
+  --color-on-deep: #c9dbeb;
+
+  --radius-control: 0.5rem;
+  --radius-panel: 1rem;
+  --shadow-float: 0 12px 32px -12px rgb(11 53 88 / 0.28);
+
+  --breakpoint-nav: 72rem;
+}
+
+/* Chart colours. Checked for colour-blind separation on their own background. */
+:root {
+  --chart-net: #1c64a4;
+  --chart-tax: #d97706;
+  --chart-si: #0d9488;
+  --chart-gesy: #7a5bb5;
+  --chart-track: #e2e8f0;
+}
+.on-deep {
+  --chart-net: #e6eef6;
+  --chart-tax: #f2a33a;
+  --chart-si: #2db5a8;
+  --chart-gesy: #a78bda;
+  --chart-track: #1d4c74;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-bold;
+    letter-spacing: -0.022em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  h3 {
+    letter-spacing: -0.012em;
+    line-height: 1.3;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-copper);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  .on-deep :focus-visible {
+    outline-color: #f2a33a;
+  }
+  button,
+  summary,
+  label,
+  select {
+    cursor: pointer;
+  }
+  th {
+    font-weight: inherit;
+  }
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 48rem) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-control px-5 py-2.5 text-center font-semibold;
+    line-height: 1.3;
+    transition: background-color 120ms;
+  }
+  .btn-primary {
+    @apply bg-navy text-white hover:bg-deep;
+  }
+  .btn-light {
+    @apply bg-white text-deep hover:bg-mist;
+  }
+  .btn-quiet {
+    @apply border border-control bg-white text-ink hover:bg-mist;
+  }
+  .btn-ghost {
+    @apply border border-[#7fa3c2] text-white hover:bg-[#164872];
+  }
+  .link {
+    @apply font-semibold text-navy underline decoration-1 underline-offset-4 hover:decoration-2;
+  }
+  .on-deep .link {
+    @apply text-white;
+  }
+  .control {
+    @apply h-12 w-full rounded-control border border-control bg-white px-3.5 text-ink;
+    font-size: 1rem;
+  }
+  .control:hover {
+    border-color: var(--color-muted);
+  }
+  .control[aria-invalid='true'] {
+    border-color: var(--color-danger);
+    box-shadow: inset 0 0 0 1px var(--color-danger);
+  }
+  .panel {
+    @apply rounded-panel border border-line bg-surface;
+  }
+  .details-chevron {
+    transition: transform 150ms;
+  }
+  details[open] > summary .details-chevron {
+    transform: rotate(180deg);
+  }
+  .range {
+    appearance: none;
+    width: 100%;
+    height: 2.75rem;
+    background: transparent;
+    cursor: pointer;
+  }
+  .range::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(var(--chart-net), var(--chart-net)) 0 / var(--fill, 0%) 100% no-repeat var(--chart-track);
+  }
+  .range::-moz-range-track {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--chart-track);
+  }
+  .range::-moz-range-progress {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--chart-net);
+  }
+  .range::-webkit-slider-thumb {
+    appearance: none;
+    width: 26px;
+    height: 26px;
+    margin-top: -10px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    background: var(--color-navy);
+    box-shadow: 0 0 0 1px var(--color-navy);
+  }
+  .range::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    background: var(--color-navy);
+    box-shadow: 0 0 0 1px var(--color-navy);
+  }
+  .on-deep .range::-webkit-slider-thumb {
+    background: #f2a33a;
+    box-shadow: none;
+  }
+  .on-deep .range::-moz-range-thumb {
+    background: #f2a33a;
+    box-shadow: none;
+  }
+  .prose-text > * + * {
+    margin-top: 0.9rem;
+  }
+}
+
+/* The report is drawn only on paper. */
+#report {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm 16mm 18mm;
+  }
+  html,
+  body {
+    background: #fff;
+    font-size: 10.5pt;
+  }
+  .no-print {
+    display: none !important;
+  }
+  body.has-report #root {
+    display: none;
+  }
+  body.has-report #report {
+    display: block;
+  }
+  #report {
+    color: #0f172a;
+    line-height: 1.45;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  #report h2 {
+    font-size: 12.5pt;
+    margin: 7mm 0 2mm;
+    break-after: avoid;
+  }
+  #report table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  #report td,
+  #report th {
+    padding: 1.6mm 0;
+    border-bottom: 0.25mm solid #cbd5e1;
+    text-align: left;
+    vertical-align: top;
+    font-weight: 400;
+  }
+  #report td:last-child {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    padding-left: 6mm;
+  }
+  #report tr {
+    break-inside: avoid;
+  }
+  #report tr.strong > * {
+    font-weight: 700;
+  }
+}

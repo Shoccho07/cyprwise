@@ -1,0 +1,13 @@
+# Every page is a real file, and unknown addresses get 404.html, which also starts the app.
+# These short addresses are for sharing.
+/salary /salary-optimizer 301
+/salary-calculator /salary-optimizer 301
+/non-dom /non-dom-founder 301
+/founder /non-dom-founder 301
+/residency /residency-counter 301
+/tax-residency /residency-counter 301
+/dividend /salary-or-dividend 301
+/advisers /for-advisers 301
+/checklist /relocation-checklist 301
+/tax-guides /guides 301
+/sources /methodology 301
