@@ -3,14 +3,32 @@
  * description and structured data, so search engines and slow phones get content at once.
  * Also writes 404.html, sitemap.xml and robots.txt.
  */
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
 const ssr = join(root, '.ssr')
-const { ALL_PATHS, BRAND, getPageMeta, renderPage, SEARCH_PATHS } = await import(pathToFileURL(join(ssr, 'entry-server.js')).href)
+
+// The SSR build is asked to name this file entry-server.js (see vite.config.ts).
+// Fall back to finding whatever entry-server*.js file exists, so a change in
+// Vite's naming can never silently break the whole site build again.
+const ssrEntryCandidates = (await readdir(ssr)).filter(
+  (name) => /^entry-server(-[\w-]+)?\.js$/.test(name),
+)
+if (ssrEntryCandidates.length === 0) {
+  throw new Error(`No entry-server*.js file found in ${ssr}. The SSR build step may have failed.`)
+}
+if (ssrEntryCandidates.length > 1) {
+  throw new Error(
+    `Found more than one entry-server*.js file in ${ssr}: ${ssrEntryCandidates.join(', ')}. ` +
+      `Delete .ssr and rebuild.`,
+  )
+}
+const { ALL_PATHS, BRAND, getPageMeta, renderPage, SEARCH_PATHS } = await import(
+  pathToFileURL(join(ssr, ssrEntryCandidates[0])).href
+)
 
 const template = await readFile(join(dist, 'index.html'), 'utf8')
 const manifest = JSON.parse(await readFile(join(dist, '.vite/manifest.json'), 'utf8'))
