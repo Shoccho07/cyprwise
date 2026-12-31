@@ -1,0 +1,26 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "cyprwise",
+  "main": "worker/index.ts",
+  // Bump this when you want newer Workers runtime behaviour; keep it as a fixed
+  // date (not "today") so behaviour doesn't shift under you on a future deploy.
+  "compatibility_date": "2026-12-31",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // The site is a set of real, pre-rendered pages (no client-side routing),
+    // so an unknown address should get the real 404 page, not index.html.
+    "not_found_handling": "404-page",
+    // Only these two paths need the Worker; every other request is served
+    // directly from dist/ without invoking it (faster, and keeps Worker
+    // invocations - which are metered - limited to what actually needs them).
+    "run_worker_first": ["/api/*", "/go/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cyprwise",
+      "database_id": "f280149a-3a4a-4f76-b48a-ac14ef65adae"
+    }
+  ]
+}

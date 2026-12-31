@@ -1,6 +1,6 @@
 # Cyprwise 2
 
-Tax, residency and relocation tools for Cyprus. The site is free to run on Cloudflare Pages. It can earn money in two ways: advisers pay for requests, and visitors can buy a relocation plan.
+Tax, residency and relocation tools for Cyprus. The site is free to run on Cloudflare Workers. It can earn money in two ways: advisers pay for requests, and visitors can buy a relocation plan.
 
 Both are **switched off** until you fill in your details, so you can publish the free site today.
 
@@ -17,21 +17,18 @@ Run `npm run ready` at any time. It lists what each feature still needs.
 
 ## 1. Publish the free site
 
-**Fast, without income features:** in [dash.cloudflare.com](https://dash.cloudflare.com), open **Workers & Pages**, create a **Pages** project and upload the contents of `dist/`.
-
-**Recommended, and required for income features:** connect GitHub. Cloudflare does not run the `functions/` folder from a dashboard upload, and a project that starts with an upload cannot switch to GitHub later.
-
-1. Create a GitHub repository and push this folder. `node_modules` and `dist` are ignored.
-2. In Cloudflare, create a **Pages** project and connect the repository.
+1. Create a GitHub repository and push this folder. `node_modules`, `dist` and `.ssr` are ignored.
+2. In [dash.cloudflare.com](https://dash.cloudflare.com), open **Workers & Pages** → **Create** → **Connect to Git**, authorize GitHub, and pick the repository.
 3. Use these settings:
 
 | Setting | Value |
 | --- | --- |
-| Framework preset | None |
 | Build command | `npm run build` |
-| Build output directory | `dist` |
+| Deploy command | `npx wrangler deploy` (the default) |
 | Variable `NODE_VERSION` | `22` |
 | Variable `VITE_SITE_URL` | your address, for example `https://cyprwise.com` |
+
+The D1 database, the static files in `dist/` and the dynamic routes under `functions/` are all configured in `wrangler.jsonc`, so there is no separate "Bindings" step to do by hand.
 
 4. Under **Custom domains**, add your domain. Use a real domain from the start, because links and the sitemap contain it.
 5. Add the site to Google Search Console and submit `/sitemap.xml`.
@@ -61,7 +58,7 @@ npx wrangler d1 create cyprwise
 npm run db:setup
 ```
 
-In your Pages project, open **Settings**, then **Bindings**, and add a D1 database with the name `DB`. Deploy again.
+`wrangler.jsonc` already names this database, so the next deploy binds it as `DB` automatically — nothing to add by hand in the dashboard.
 
 **Automatic delivery to the adviser** (optional, recommended). Create an account at an email service called Resend, verify your domain, and add these under **Settings > Variables and Secrets**:
 

@@ -5,7 +5,7 @@ export const BRAND = {
   description:
     'See what you keep as a founder, employee or new resident of Cyprus. Free tax and relocation tools that show every rule and source.',
   /** Set VITE_SITE_URL when you build. Used for canonical links, the sitemap and sharing. */
-  siteUrl: (import.meta.env.VITE_SITE_URL || 'https://cyprwise.pages.dev').replace(/\/+$/, ''),
+  siteUrl: (import.meta.env.VITE_SITE_URL || 'https://cyprwise.workers.dev').replace(/\/+$/, ''),
   themeColor: '#0F4C81',
   assets: {
     logo: 'brand/cyprwise-logo.svg',

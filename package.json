@@ -15,7 +15,7 @@
     "build": "tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir .ssr && node scripts/prerender.mjs",
     "preview": "node scripts/serve.mjs",
     "check": "npm run test && npm run test:income && npm run test:e2e",
-    "deploy": "npm run build && npx wrangler pages deploy dist --project-name cyprwise",
+    "deploy": "npm run build && npx wrangler deploy",
     "ready": "node scripts/ready.mjs",
     "keys": "node scripts/keys.mjs",
     "db:setup": "npx wrangler d1 execute cyprwise --remote --file db/schema.sql",
